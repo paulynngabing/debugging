@@ -17,7 +17,7 @@ public class Main {
             System.out.println("No path found.");
         }
 }
-
+    
     static class Node Implements Comparable<Node>{
         int x, y;
         double gCost, hCost;
@@ -56,16 +56,16 @@ static class Main {
         {0, 0, 1, 0, 0},
         {0, 1, 0, 0, 0},
         {0, 0, 0, 0, 0}
-    };
+};
 
-    static int ROWS = 5, COLS = 5;
+static int ROWS = 5, COLS = 5;
 
-    static List<Node> findPath(Node start, Node goal) {
+static List<Node> findPath(Node start, Node goal) {
         PriorityQueue<Node> openSet = new PriorityQueue<>();
         Set<Node> closedSet = new HashSet<>();
         openSet.add(start);
 
-        while (!openSet.isEmpty()) {
+        while (!openSet.isEmpty()) { 
            Node current = openSet.poll();
            
            if (current.equals(goal)) {
@@ -106,23 +106,6 @@ static class Main {
         return null;
     }
 
-    public static void main(String[] args) {
-        Node start = new Node(0, 0);
-        Node goal = new Node(4, 4);
-        List<Node> path = findPath(start, goal);
-
-        if (path != null) {
-            System.out.println("Path found: ");
-            for (Node n : path) {
-                System.out.println("(" + n.x + ", " + n.y + ")");
-            }
-        } else {
-            System.out.println("No path found. ");
-        }
-        
-    }
-    
-}
 
 
 
