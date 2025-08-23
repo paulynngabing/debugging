@@ -12,20 +12,25 @@ public class Main {
             System.out.println("Path found:");
             for (Node n : path) {
                 System.out.println("(" + n.x + "," + n.y + ")");
-                
-    class Node Implements Comparable<Node> {
-    public int x, y;
-    public double gCost, hCost;
-    public Node parent;
+        }
+        } else { 
+            System.out.println("No path found.");
+        }
+    }
 
-    public Node(int x, int y) {
-        this.x = x;
-        this.y = y;
-    }
-    
-    public double fCost() {
-        return gCost + hCost;
-    }
+    static class Node Implements Comparable<Node>{
+        int x, y;
+        double gCost, hCost;
+        Node parent;
+
+        Node(int x, int y){
+            this.x = x;
+            this.y = y;
+            this.gCost = Double.POSITIVE_INFINITY;
+        }
+        double fCost(){
+            return gCost + hCost;
+        }
 
     @Override
     public int compareTo(Node other) {
@@ -120,4 +125,5 @@ public class Main {
     }
     
 }
+
 
