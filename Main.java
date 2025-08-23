@@ -6,7 +6,7 @@ public class Main {
         Node start = new Node(0,0);
         Node goal = new Node(4,4);
 
-        List<Node>path = AStarSearch.findPath(start,goal);
+        List<Node>path = Main.findPath(start,goal);
 
         if (path != null){
             System.out.println("Path found:");
@@ -16,22 +16,21 @@ public class Main {
         } else { 
             System.out.println("No path found.");
         }
-    }
+}
 
     static class Node Implements Comparable<Node>{
         int x, y;
         double gCost, hCost;
         Node parent;
 
-        Node(int x, int y){
-            this.x = x;
-            this.y = y;
-            this.gCost = Double.POSITIVE_INFINITY;
-        }
-        double fCost(){
-            return gCost + hCost;
-        }
-
+    Node(int x, int y){
+        this.x = x;
+        this.y = y;
+        this.gCost = Double.POSITIVE_INFINITY;
+    }
+    double fCost(){
+        return gCost + hCost;
+    }
     @Override
     public int compareTo(Node other) {
         return Double.compare(this.fCost(), other.fCost());
@@ -48,10 +47,9 @@ public class Main {
     public int hashCode() {
         return Objects.hash(x, y);
     }
-
 }
 
-public class Main {
+static class Main {
     static int[][] grid = {
         {0, 0, 0, 0, 0},
         {0, 0, 1, 0, 0},
@@ -125,5 +123,6 @@ public class Main {
     }
     
 }
+
 
 
