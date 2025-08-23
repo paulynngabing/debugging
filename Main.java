@@ -1,6 +1,18 @@
+package myPackage;
 
 import java.util.*;
+public class Main {
+    public static void main(String[]args) {
+        Node start = new Node(0,0);
+        Node goal = new Node(4,4);
 
+        List<Node>path = AStarSearch.findPath(start,goal);
+
+        if (path != null){
+            System.out.println("Path found:");
+            for (Node n : path) {
+                System.out.println("(" + n.x + "," + n.y + ")");
+                
     class Node Implements Comparable<Node> {
     public int x, y;
     public double gCost, hCost;
@@ -108,3 +120,4 @@ public class Main {
     }
     
 }
+
